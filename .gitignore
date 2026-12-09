@@ -6,3 +6,13 @@
 .ipynb_checkpoints/
 
 # Clean metadata: find . -name '._*' -delete or dot_clean -m .
+
+
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
