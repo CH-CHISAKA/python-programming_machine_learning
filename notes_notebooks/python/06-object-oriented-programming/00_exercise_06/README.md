@@ -38,17 +38,37 @@ Modify the existing `Account` class to:
 7. Investigate whether the renamed attributes are actually write -protected.
 
 
+# Task 2: Add `universal_str` to the Time Class
+
+## The Problem 
+
+You are given a `Time` class that stores 
+* Hour
+* Minute
+* Second
+
+The existing class already validates and supports displaying time in a 12-hour format
+
+For example
+
+```text
+14:03:11 -> 2:03:11 PM
+```
+However, we also need to diplay the same time in 24-hour format.
+
+## Requirements
+Modify the existing Time class in `timewithproperties.py` to:
+1. Add a read-only property called `universal_str`.
+2. Return the time in 24-hour format.
+3. Display two digits for hours, minutes and seconds.
+4. Test the updated class.
 
 
+Expected example:
 
-
-
-
-
-
-
-
-
+```text 
+06:30:00
+```
 
 
 

@@ -116,7 +116,7 @@ if amount > self._balance:
 self._balance -= amount
 '''
 
-## Updates the implementation
+## Updates the account balance.
 
 
 
