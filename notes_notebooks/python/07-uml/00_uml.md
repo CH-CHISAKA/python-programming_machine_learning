@@ -179,17 +179,170 @@ For example, a Student has:
 - email
 - registrationDate
 
-Genr
+General UML syntax:
+```bash
+visibility attributeName: DataType
+```
+
+Example
+```bash 
+- studentId: int
+- name: String
+- email: String
++ universityName: String
+```
+
+Interpretation:
+
+* `- studentId: int` means studentId is private and stores an integer.
+* `- name: String` means name is private and stores text.
+* `+ universityName:` String means universityName is public.
 
 
+**C. Methods / Operations**
+Methods describe the actions a class can perform.
+
+For example, a Student can:
+- Register for a course.
+- View examination results.
+- Update personal information.
+
+General Syntax:
+
+```bash 
+visibility methodName(parameterName: DataType): ReturnType
+```
 
 
+```bash 
++ registerCourse(courseId: int): boolean
++ calculateGPA(): double
+- validateEmail(email: String): boolean
+# updateProfile(): void
+~ generateReport(): String
+```
+
+Interpretation:
+- `registerCourse` accepts an integer and returns a boolean.
+- `calculateGPA` returns a decimal number.
+- `validateEmail` is private and can only be accessed within its defining class.
 
 
+## Visibility symbols — extremely important
+Visibility defines who can access an attribute or method.
+
+These symbols must be implemented correctly in both your UML diagrams and PlantUML code.
+Symbol	Visibility	Meaning
+* `+` Public Accessible from any class
+* `-` Private Accessible only within the defining class
+* `#` Protected	Accessible within the class and its subclasses
+* `~` Package Accessible within the same package
+
+### Understanding each visibility level
+
+#### 1. Public (+)
+
+Accessible from anywhere.
+
+Example:
+
+```bash 
++ login(): boolean
+```
+
+A Student, Lecturer or Administrator can call this method if they have access to the object.
+
+#### 2. Private (-)
+
+Accessible only inside the class where it is declared.
+
+Example:
+```bash 
+- password: String
+- validatePassword(): boolean
+```
+
+Other classes cannot directly access the private password or validation method.
+
+#### 3. Protected (#)
+
+Accessible within the defining class and its subclasses.
+
+Example:
+```bash 
+# employeeId: int
+# calculateSalary(): double
+```
+An Employee subclass, such as Lecturer, can inherit and access protected members.
+
+#### 4. Package (~)
+
+Accessible to classes within the same package.
+
+Example:
+
+```bash 
+~ departmentCode: String
+~ generateInternalReport(): void
+```
 
 
+This is useful when organising classes into packages or modules.
 
+### Practical Implementation of all four symbols
 
+```bash 
+@startuml
+
+class Student
+{
+    ###Attributes
+    + studentId: int
+    - password:  String
+    # email:     String
+    ~ departmentCode: String
+
+    ### Methods 
+    + login(): boolean
+    - validatePassword(): boolean
+    # updateProfile(): void
+    ~ generateReport(): String
+
+}
+@enduml
+```
+
+The visibility symbols must appear immediately before the attribute or method name.
+
+Correct:
+
+```bash 
++ studentId: int
+- password: String
+# calculateSalary(): double
+~ generateReport(): void
+```
+
+Incorrect:
+
+```bash 
+studentId: int +
+password: String private
+calculateSalary(): double #
+```
+
+## Understanding data types in UML
+Every attribute and method parameter can have a data type.
+
+| Data type | Meaning | Example |
+| --- | --- | --- |
+| `int` | Whole number | `age: int` |
+| `double` | Decimal number | `balance: double` |
+| `float` | Decimal number | `price: float` |
+| `String` | Text | `name: String` |
+| `boolean` | True or false | `isActive: boolean` |
+| `Date` | Date value | `registrationDate: Date` |
+| `void` | No return value | `login(): void` |
 
 
 
