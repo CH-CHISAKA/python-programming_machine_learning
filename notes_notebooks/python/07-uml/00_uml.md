@@ -345,6 +345,105 @@ Every attribute and method parameter can have a data type.
 | `void` | No return value | `login(): void` |
 
 
+Important distinction:
+
+Attributes store information, while methods perform actions.
+
+For example:
+```bash 
+- balance: double
++ deposit(amount: double): void
+```
+
+- balance is information stored in the object.
+- deposit() is an operation performed on that information.
+
+
+## Understanding class relationships
+
+Relationships explain how different classes are connected.
+
+This is one of the most important areas of Class UML.
+
+There are five major relationship types you should understand.
+
+
+### A. Association
+An association represents a general relationship between two classes.
+
+Example: A Student registers for a Course.
+
+
+<img src=img/association.png alt='association relationship' width=500>
+
+
+### B. Inheritance (Generalisation)
+Inheritance means one class inherits attributes and methods from another class.
+
+Example:
+- Student is a general class.
+- UndergraduateStudent is a specialised class.
+- PostgraduateStudent is another specialised class.
+
+
+<img src=img/inheritance.png alt='inheritance relationship' width=500>
+
+**Interpretation**:
+- `UndergraduateStudent` inherits from Student.
+- `PostgraduateStuden`t inherits from Student.
+- Both subclasses can use inherited accessible members.
+- The hollow triangle points towards the parent class.
+
+In programming, this is commonly implemented using extends.
+
+
+### C. Composition
+Composition represents a strong whole-part relationship.
+
+The part depends on the whole for its lifecycle.
+
+Example:
+
+An Order contains OrderItems.
+
+An OrderItem belongs to its Order. If the order is permanently deleted, its order items are also removed in this model.
+
+<img src=img/composition.png alt='composition relationship' width=500>
+
+
+## Multiplicity (Cardinality)
+Multiplicity specifies how many instances of one class can be associated with another class.
+
+This is frequently tested in UML examinations.
+| Multiplicity | Meaning | Example |
+| --- | --- | --- |
+| `1` | Exactly one | One person has one passport |
+| `0..1` | Zero or one | A student may have a locker |
+| `*` | Zero or many | A customer has many orders |
+| `0..*` | Zero or many | A lecturer teaches zero or many courses |
+| `1..*` | One or many | An order has at least one item |
+| `2..5` | Between two and five | A team has 2–5 members |
+
+
+
+Read the multiplicities carefully:
+
+- 1 beside Customer means each Order has exactly one Customer.
+- 0..* beside Order means one Customer can place zero or many Orders.
+
+**Exam tip**: Always read multiplicity from both directions. Do not assume that the number on the left describes the left class's participation without considering the opposite endpoint.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
